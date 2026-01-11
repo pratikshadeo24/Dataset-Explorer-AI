@@ -1,0 +1,126 @@
+{
+  "dataset_name": "retail_orders",
+  "dataset_summary": "Dataset 'retail_orders' contains 8 rows and 7 columns. Detected 3 metrics, 3 dimensions, and 1 identifiers.",
+  "data_quality": {
+    "top_null_pct": [
+      {
+        "column": "order_id",
+        "null_pct": 0.0
+      },
+      {
+        "column": "order_date",
+        "null_pct": 0.0
+      },
+      {
+        "column": "region",
+        "null_pct": 0.0
+      },
+      {
+        "column": "product",
+        "null_pct": 0.0
+      },
+      {
+        "column": "revenue",
+        "null_pct": 0.0
+      }
+    ]
+  },
+  "columns": [
+    {
+      "name": "order_id",
+      "dtype": "int64",
+      "semantic_type": "id",
+      "description": "order_id is an identifier field.",
+      "allowed_operations": [
+        "count_distinct"
+      ]
+    },
+    {
+      "name": "order_date",
+      "dtype": "object",
+      "semantic_type": "date",
+      "description": "order_date represents a date/time field.",
+      "allowed_operations": [
+        "trend",
+        "groupby_time"
+      ]
+    },
+    {
+      "name": "region",
+      "dtype": "object",
+      "semantic_type": "category",
+      "description": "region is a categorical dimension for grouping/comparisons.",
+      "allowed_operations": [
+        "groupby",
+        "topk",
+        "compare"
+      ]
+    },
+    {
+      "name": "product",
+      "dtype": "object",
+      "semantic_type": "category",
+      "description": "product is a categorical dimension for grouping/comparisons.",
+      "allowed_operations": [
+        "groupby",
+        "topk",
+        "compare"
+      ]
+    },
+    {
+      "name": "revenue",
+      "dtype": "int64",
+      "semantic_type": "metric",
+      "description": "revenue is a numeric metric used for analysis.",
+      "allowed_operations": [
+        "sum",
+        "avg",
+        "min",
+        "max",
+        "trend",
+        "correlation"
+      ]
+    },
+    {
+      "name": "discount",
+      "dtype": "float64",
+      "semantic_type": "metric",
+      "description": "discount is a numeric metric used for analysis.",
+      "allowed_operations": [
+        "sum",
+        "avg",
+        "min",
+        "max",
+        "trend",
+        "correlation"
+      ]
+    },
+    {
+      "name": "quantity",
+      "dtype": "int64",
+      "semantic_type": "metric",
+      "description": "quantity is a numeric metric used for analysis.",
+      "allowed_operations": [
+        "sum",
+        "avg",
+        "min",
+        "max",
+        "trend",
+        "correlation"
+      ]
+    }
+  ],
+  "metrics": [
+    "revenue",
+    "discount",
+    "quantity"
+  ],
+  "dimensions": [
+    "order_date",
+    "region",
+    "product"
+  ],
+  "identifiers": [
+    "order_id"
+  ]
+}
