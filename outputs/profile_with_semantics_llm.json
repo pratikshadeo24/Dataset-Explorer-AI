@@ -1,0 +1,197 @@
+{
+  "dataset": {
+    "rows_profiled": 8,
+    "cols_profiled": 7
+  },
+  "columns": [
+    {
+      "column": "order_id",
+      "dtype": "int64",
+      "row_count": 8,
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique_count": 8,
+      "sample_values": [
+        "1001",
+        "1002",
+        "1003",
+        "1004",
+        "1005"
+      ],
+      "min": 1001.0,
+      "max": 1008.0,
+      "mean": 1004.5,
+      "semantic_type": "id",
+      "description": "Unique order identifier"
+    },
+    {
+      "column": "order_date",
+      "dtype": "object",
+      "row_count": 8,
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique_count": 8,
+      "sample_values": [
+        "2025-01-05",
+        "2025-01-06",
+        "2025-01-07",
+        "2025-02-01",
+        "2025-02-03"
+      ],
+      "top_values": [
+        {
+          "value": "2025-01-05",
+          "count": 1
+        },
+        {
+          "value": "2025-01-06",
+          "count": 1
+        },
+        {
+          "value": "2025-01-07",
+          "count": 1
+        },
+        {
+          "value": "2025-02-01",
+          "count": 1
+        },
+        {
+          "value": "2025-02-03",
+          "count": 1
+        }
+      ],
+      "semantic_type": "date",
+      "description": "Order date in YYYY-MM-DD format"
+    },
+    {
+      "column": "region",
+      "dtype": "object",
+      "row_count": 8,
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique_count": 4,
+      "sample_values": [
+        "East",
+        "West",
+        "East",
+        "North",
+        "South"
+      ],
+      "top_values": [
+        {
+          "value": "East",
+          "count": 3
+        },
+        {
+          "value": "West",
+          "count": 2
+        },
+        {
+          "value": "South",
+          "count": 2
+        },
+        {
+          "value": "North",
+          "count": 1
+        }
+      ],
+      "semantic_type": "category",
+      "description": "Geographic region"
+    },
+    {
+      "column": "product",
+      "dtype": "object",
+      "row_count": 8,
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique_count": 4,
+      "sample_values": [
+        "Keyboard",
+        "Mouse",
+        "Monitor",
+        "Laptop",
+        "Mouse"
+      ],
+      "top_values": [
+        {
+          "value": "Keyboard",
+          "count": 2
+        },
+        {
+          "value": "Mouse",
+          "count": 2
+        },
+        {
+          "value": "Monitor",
+          "count": 2
+        },
+        {
+          "value": "Laptop",
+          "count": 2
+        }
+      ],
+      "semantic_type": "category",
+      "description": "Product categories"
+    },
+    {
+      "column": "revenue",
+      "dtype": "int64",
+      "row_count": 8,
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique_count": 8,
+      "sample_values": [
+        "1200",
+        "300",
+        "5400",
+        "32000",
+        "250"
+      ],
+      "min": 250.0,
+      "max": 32000.0,
+      "mean": 9293.75,
+      "semantic_type": "metric",
+      "description": "Total revenue per transaction"
+    },
+    {
+      "column": "discount",
+      "dtype": "float64",
+      "row_count": 8,
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique_count": 5,
+      "sample_values": [
+        "0.05",
+        "0.0",
+        "0.1",
+        "0.15",
+        "0.0"
+      ],
+      "min": 0.0,
+      "max": 0.2,
+      "mean": 0.08125,
+      "semantic_type": "metric",
+      "description": "Discount percentage value"
+    },
+    {
+      "column": "quantity",
+      "dtype": "int64",
+      "row_count": 8,
+      "null_count": 0,
+      "null_pct": 0.0,
+      "unique_count": 2,
+      "sample_values": [
+        "2",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "min": 1.0,
+      "max": 2.0,
+      "mean": 1.25,
+      "semantic_type": "metric",
+      "description": "Quantity of items"
+    }
+  ]
+}

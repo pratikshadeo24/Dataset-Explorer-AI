@@ -1,0 +1,126 @@
+{
+  "dataset_name": "retail_orders_llm",
+  "dataset_summary": "Dataset 'retail_orders_llm' contains 8 rows and 7 columns. Detected 3 metrics, 3 dimensions, and 1 identifiers.",
+  "data_quality": {
+    "top_null_pct": [
+      {
+        "column": "order_id",
+        "null_pct": 0.0
+      },
+      {
+        "column": "order_date",
+        "null_pct": 0.0
+      },
+      {
+        "column": "region",
+        "null_pct": 0.0
+      },
+      {
+        "column": "product",
+        "null_pct": 0.0
+      },
+      {
+        "column": "revenue",
+        "null_pct": 0.0
+      }
+    ]
+  },
+  "columns": [
+    {
+      "name": "order_id",
+      "dtype": "int64",
+      "semantic_type": "id",
+      "description": "Unique order identifier",
+      "allowed_operations": [
+        "count_distinct"
+      ]
+    },
+    {
+      "name": "order_date",
+      "dtype": "object",
+      "semantic_type": "date",
+      "description": "Order date in YYYY-MM-DD format",
+      "allowed_operations": [
+        "trend",
+        "groupby_time"
+      ]
+    },
+    {
+      "name": "region",
+      "dtype": "object",
+      "semantic_type": "category",
+      "description": "Geographic region",
+      "allowed_operations": [
+        "groupby",
+        "topk",
+        "compare"
+      ]
+    },
+    {
+      "name": "product",
+      "dtype": "object",
+      "semantic_type": "category",
+      "description": "Product categories",
+      "allowed_operations": [
+        "groupby",
+        "topk",
+        "compare"
+      ]
+    },
+    {
+      "name": "revenue",
+      "dtype": "int64",
+      "semantic_type": "metric",
+      "description": "Total revenue per transaction",
+      "allowed_operations": [
+        "sum",
+        "avg",
+        "min",
+        "max",
+        "trend",
+        "correlation"
+      ]
+    },
+    {
+      "name": "discount",
+      "dtype": "float64",
+      "semantic_type": "metric",
+      "description": "Discount percentage value",
+      "allowed_operations": [
+        "sum",
+        "avg",
+        "min",
+        "max",
+        "trend",
+        "correlation"
+      ]
+    },
+    {
+      "name": "quantity",
+      "dtype": "int64",
+      "semantic_type": "metric",
+      "description": "Quantity of items",
+      "allowed_operations": [
+        "sum",
+        "avg",
+        "min",
+        "max",
+        "trend",
+        "correlation"
+      ]
+    }
+  ],
+  "metrics": [
+    "revenue",
+    "discount",
+    "quantity"
+  ],
+  "dimensions": [
+    "order_date",
+    "region",
+    "product"
+  ],
+  "identifiers": [
+    "order_id"
+  ]
+}
