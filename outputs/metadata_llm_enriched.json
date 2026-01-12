@@ -1,0 +1,169 @@
+{
+  "dataset_name": "retail_orders_llm_enriched",
+  "dataset_summary": "Dataset 'retail_orders_llm_enriched' contains 8 rows and 7 columns. Detected 3 metrics, 3 dimensions, and 1 identifiers.",
+  "data_quality": {
+    "top_null_pct": [
+      {
+        "column": "order_id",
+        "null_pct": 0.0
+      },
+      {
+        "column": "order_date",
+        "null_pct": 0.0
+      },
+      {
+        "column": "region",
+        "null_pct": 0.0
+      },
+      {
+        "column": "product",
+        "null_pct": 0.0
+      },
+      {
+        "column": "revenue",
+        "null_pct": 0.0
+      }
+    ]
+  },
+  "columns": [
+    {
+      "name": "order_id",
+      "dtype": "int64",
+      "semantic_type": "id",
+      "description": "Unique order identifier",
+      "confidence": 1.0,
+      "pii_flag": false,
+      "synonyms": [],
+      "needs_review": false,
+      "allowed_operations": [
+        "count_distinct"
+      ]
+    },
+    {
+      "name": "order_date",
+      "dtype": "object",
+      "semantic_type": "date",
+      "description": "order date column",
+      "confidence": 0.9,
+      "pii_flag": false,
+      "synonyms": [
+        "order dates",
+        "dates of orders"
+      ],
+      "needs_review": false,
+      "allowed_operations": [
+        "trend",
+        "groupby_time"
+      ]
+    },
+    {
+      "name": "region",
+      "dtype": "object",
+      "semantic_type": "category",
+      "description": "geographic region",
+      "confidence": 0.9,
+      "pii_flag": true,
+      "synonyms": [
+        "geo",
+        "location"
+      ],
+      "needs_review": false,
+      "allowed_operations": [
+        "groupby",
+        "topk",
+        "compare"
+      ]
+    },
+    {
+      "name": "product",
+      "dtype": "object",
+      "semantic_type": "category",
+      "description": "Product categories in the catalog.",
+      "confidence": 0.9,
+      "pii_flag": true,
+      "synonyms": [
+        "product",
+        "item"
+      ],
+      "needs_review": false,
+      "allowed_operations": [
+        "groupby",
+        "topk",
+        "compare"
+      ]
+    },
+    {
+      "name": "revenue",
+      "dtype": "int64",
+      "semantic_type": "metric",
+      "description": "Revenue amount in dollars",
+      "confidence": 1.0,
+      "pii_flag": false,
+      "synonyms": [
+        "income",
+        "earnings"
+      ],
+      "needs_review": false,
+      "allowed_operations": [
+        "sum",
+        "avg",
+        "min",
+        "max",
+        "trend",
+        "correlation"
+      ]
+    },
+    {
+      "name": "discount",
+      "dtype": "float64",
+      "semantic_type": "metric",
+      "description": "Discount percentage",
+      "confidence": 1.0,
+      "pii_flag": false,
+      "synonyms": [
+        "discount",
+        "percentage"
+      ],
+      "needs_review": false,
+      "allowed_operations": [
+        "sum",
+        "avg",
+        "min",
+        "max",
+        "trend",
+        "correlation"
+      ]
+    },
+    {
+      "name": "quantity",
+      "dtype": "int64",
+      "semantic_type": "metric",
+      "description": "quantity values",
+      "confidence": 0.9,
+      "pii_flag": false,
+      "synonyms": [],
+      "needs_review": false,
+      "allowed_operations": [
+        "sum",
+        "avg",
+        "min",
+        "max",
+        "trend",
+        "correlation"
+      ]
+    }
+  ],
+  "metrics": [
+    "revenue",
+    "discount",
+    "quantity"
+  ],
+  "dimensions": [
+    "order_date",
+    "region",
+    "product"
+  ],
+  "identifiers": [
+    "order_id"
+  ]
+}

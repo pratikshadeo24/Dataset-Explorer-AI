@@ -14,6 +14,7 @@ ALLOWED_OPS = {
     "unknown": [],
 }
 
+DEFAULT_CONFIDENCE_THRESHOLD = 0.65
 
 def build_metadata(profile_with_semantics: Dict[str, Any], dataset_name: str = "dataset") -> Dict[str, Any]:
     cols: List[Dict[str, Any]] = profile_with_semantics["columns"]
@@ -38,12 +39,26 @@ def build_metadata(profile_with_semantics: Dict[str, Any], dataset_name: str = "
     metadata_cols: List[Dict[str, Any]] = []
     for c in cols:
         sem = c.get("semantic_type", "unknown")
+        conf = float(c.get("confidence", 0.0) or 0.0)
+        pii_flag = bool(c.get("pii_flag", False))
+        synonyms = c.get("synonyms", []) if isinstance(c.get("synonyms", []), list) else []
+        needs_review = bool(c.get("needs_review", False))
+
+        # Deterministic governance rule: low confidence -> unknown + needs_review
+        if conf < DEFAULT_CONFIDENCE_THRESHOLD:
+            sem = "unknown"
+            needs_review = True
+
         metadata_cols.append(
             {
                 "name": c["column"],
                 "dtype": c.get("dtype"),
                 "semantic_type": sem,
                 "description": c.get("description", ""),
+                "confidence": round(conf, 3),
+                "pii_flag": pii_flag,
+                "synonyms": synonyms[:5],
+                "needs_review": needs_review,
                 "allowed_operations": ALLOWED_OPS.get(sem, []),
             }
         )

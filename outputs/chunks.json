@@ -1,0 +1,94 @@
+[
+  {
+    "id": "retail_orders_llm::dataset_summary",
+    "type": "dataset_summary",
+    "text": "Dataset: retail_orders_llm\nSummary: Dataset 'retail_orders_llm' contains 8 rows and 7 columns. Detected 3 metrics, 3 dimensions, and 1 identifiers.\nMetrics: ['revenue', 'discount', 'quantity']\nDimensions: ['order_date', 'region', 'product']\nIdentifiers: ['order_id']\n",
+    "meta": {
+      "dataset_name": "retail_orders_llm"
+    }
+  },
+  {
+    "id": "retail_orders_llm::col::order_id",
+    "type": "column",
+    "text": "Dataset: retail_orders_llm\nColumn: order_id\nSemantic type: id\nData type: int64\nDescription: Unique order identifier\nAllowed operations: ['count_distinct']\nPII: False",
+    "meta": {
+      "dataset_name": "retail_orders_llm",
+      "column": "order_id",
+      "semantic_type": "id",
+      "dtype": "int64",
+      "pii_flag": false
+    }
+  },
+  {
+    "id": "retail_orders_llm::col::order_date",
+    "type": "column",
+    "text": "Dataset: retail_orders_llm\nColumn: order_date\nSemantic type: date\nData type: object\nDescription: Order date in YYYY-MM-DD format\nAllowed operations: ['trend', 'groupby_time']\nPII: False",
+    "meta": {
+      "dataset_name": "retail_orders_llm",
+      "column": "order_date",
+      "semantic_type": "date",
+      "dtype": "object",
+      "pii_flag": false
+    }
+  },
+  {
+    "id": "retail_orders_llm::col::region",
+    "type": "column",
+    "text": "Dataset: retail_orders_llm\nColumn: region\nSemantic type: category\nData type: object\nDescription: Geographic region\nAllowed operations: ['groupby', 'topk', 'compare']\nPII: False",
+    "meta": {
+      "dataset_name": "retail_orders_llm",
+      "column": "region",
+      "semantic_type": "category",
+      "dtype": "object",
+      "pii_flag": false
+    }
+  },
+  {
+    "id": "retail_orders_llm::col::product",
+    "type": "column",
+    "text": "Dataset: retail_orders_llm\nColumn: product\nSemantic type: category\nData type: object\nDescription: Product categories\nAllowed operations: ['groupby', 'topk', 'compare']\nPII: False",
+    "meta": {
+      "dataset_name": "retail_orders_llm",
+      "column": "product",
+      "semantic_type": "category",
+      "dtype": "object",
+      "pii_flag": false
+    }
+  },
+  {
+    "id": "retail_orders_llm::col::revenue",
+    "type": "column",
+    "text": "Dataset: retail_orders_llm\nColumn: revenue\nSemantic type: metric\nData type: int64\nDescription: Total revenue per transaction\nAllowed operations: ['sum', 'avg', 'min', 'max', 'trend', 'correlation']\nPII: False",
+    "meta": {
+      "dataset_name": "retail_orders_llm",
+      "column": "revenue",
+      "semantic_type": "metric",
+      "dtype": "int64",
+      "pii_flag": false
+    }
+  },
+  {
+    "id": "retail_orders_llm::col::discount",
+    "type": "column",
+    "text": "Dataset: retail_orders_llm\nColumn: discount\nSemantic type: metric\nData type: float64\nDescription: Discount percentage value\nAllowed operations: ['sum', 'avg', 'min', 'max', 'trend', 'correlation']\nPII: False",
+    "meta": {
+      "dataset_name": "retail_orders_llm",
+      "column": "discount",
+      "semantic_type": "metric",
+      "dtype": "float64",
+      "pii_flag": false
+    }
+  },
+  {
+    "id": "retail_orders_llm::col::quantity",
+    "type": "column",
+    "text": "Dataset: retail_orders_llm\nColumn: quantity\nSemantic type: metric\nData type: int64\nDescription: Quantity of items\nAllowed operations: ['sum', 'avg', 'min', 'max', 'trend', 'correlation']\nPII: False",
+    "meta": {
+      "dataset_name": "retail_orders_llm",
+      "column": "quantity",
+      "semantic_type": "metric",
+      "dtype": "int64",
+      "pii_flag": false
+    }
+  }
+]

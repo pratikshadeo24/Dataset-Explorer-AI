@@ -3,7 +3,7 @@ cycler==0.12.1
 fonttools==4.61.1
 kiwisolver==1.4.9
 matplotlib==3.10.8
-numpy==2.4.1
+numpy>=1.22.5,<2.0.0
 packaging==25.0
 pandas==2.3.3
 pillow==12.1.0

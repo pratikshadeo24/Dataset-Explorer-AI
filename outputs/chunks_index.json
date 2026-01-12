@@ -1,0 +1,86 @@
+[
+  {
+    "id": "retail_orders_llm::dataset_summary",
+    "type": "dataset_summary",
+    "meta": {
+      "dataset_name": "retail_orders_llm"
+    }
+  },
+  {
+    "id": "retail_orders_llm::col::order_id",
+    "type": "column",
+    "meta": {
+      "dataset_name": "retail_orders_llm",
+      "column": "order_id",
+      "semantic_type": "id",
+      "dtype": "int64",
+      "pii_flag": false
+    }
+  },
+  {
+    "id": "retail_orders_llm::col::order_date",
+    "type": "column",
+    "meta": {
+      "dataset_name": "retail_orders_llm",
+      "column": "order_date",
+      "semantic_type": "date",
+      "dtype": "object",
+      "pii_flag": false
+    }
+  },
+  {
+    "id": "retail_orders_llm::col::region",
+    "type": "column",
+    "meta": {
+      "dataset_name": "retail_orders_llm",
+      "column": "region",
+      "semantic_type": "category",
+      "dtype": "object",
+      "pii_flag": false
+    }
+  },
+  {
+    "id": "retail_orders_llm::col::product",
+    "type": "column",
+    "meta": {
+      "dataset_name": "retail_orders_llm",
+      "column": "product",
+      "semantic_type": "category",
+      "dtype": "object",
+      "pii_flag": false
+    }
+  },
+  {
+    "id": "retail_orders_llm::col::revenue",
+    "type": "column",
+    "meta": {
+      "dataset_name": "retail_orders_llm",
+      "column": "revenue",
+      "semantic_type": "metric",
+      "dtype": "int64",
+      "pii_flag": false
+    }
+  },
+  {
+    "id": "retail_orders_llm::col::discount",
+    "type": "column",
+    "meta": {
+      "dataset_name": "retail_orders_llm",
+      "column": "discount",
+      "semantic_type": "metric",
+      "dtype": "float64",
+      "pii_flag": false
+    }
+  },
+  {
+    "id": "retail_orders_llm::col::quantity",
+    "type": "column",
+    "meta": {
+      "dataset_name": "retail_orders_llm",
+      "column": "quantity",
+      "semantic_type": "metric",
+      "dtype": "int64",
+      "pii_flag": false
+    }
+  }
+]

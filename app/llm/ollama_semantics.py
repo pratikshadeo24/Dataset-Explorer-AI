@@ -23,9 +23,13 @@ def infer_column_semantics_with_ollama(
     Output: {semantic_type, description}
     """
     system = (
-        "You are a strict JSON generator for a data dictionary.\n"
+        "You are a strict JSON generator for a data dictionary enrichment step.\n"
         "Return ONLY valid JSON. No markdown. No extra text.\n"
         "Pick semantic_type from ONLY: date, id, metric, category, text, boolean, unknown.\n"
+        "Set confidence as a number between 0 and 1.\n"
+        "pii_flag must be true or false.\n"
+        "synonyms must be a list of 0-5 short strings.\n"
+        "needs_review must be true if you are not confident.\n"
         "Keep description short (max 20 words).\n"
     )
 
@@ -45,10 +49,18 @@ def infer_column_semantics_with_ollama(
     }
 
     user = (
-        "Infer column semantics for analytics.\n"
-        "Return JSON exactly:\n"
-        '{ "semantic_type": "...", "description": "..." }\n\n'
-        f"COLUMN PROFILE:\n{json.dumps(payload, indent=2)}"
+        "Infer column semantics for analytics. Return JSON exactly:\n"
+        '{\n'
+        '  "semantic_type": "date|id|metric|category|text|boolean|unknown",\n'
+        '  "description": "short description",\n'
+        '  "confidence": 0.0,\n'
+        '  "pii_flag": false,\n'
+        '  "synonyms": ["..."],\n'
+        '  "needs_review": false\n'
+        "}\n\n"
+        f"COLUMN PROFILE:\n{json.dumps(payload, indent=2)}\n\n"
+        "PII guidance:\n"
+        "- Mark pii_flag=true for names, emails, phone numbers, addresses, SSN, DOB.\n"
     )
 
     raw = client.chat(system=system, user=user, temperature=0.0)
@@ -59,8 +71,32 @@ def infer_column_semantics_with_ollama(
     if sem not in {"date", "id", "metric", "category", "text", "boolean", "unknown"}:
         sem = "unknown"
 
-    desc = str(out.get("description", "")).strip()
-    if not desc:
-        desc = f"{col_profile.get('column')} is a field in the dataset."
+    desc = str(out.get("description", "")).strip() or f"{col_profile.get('column')} is a field in the dataset."
 
-    return {"semantic_type": sem, "description": desc}
+    # confidence
+    try:
+        conf = float(out.get("confidence", 0.0))
+    except Exception:
+        conf = 0.0
+    conf = max(0.0, min(1.0, conf))
+
+    # pii flag
+    pii_flag = bool(out.get("pii_flag", False))
+
+    # synonyms
+    syn = out.get("synonyms", [])
+    if not isinstance(syn, list):
+        syn = []
+    syn = [str(x).strip() for x in syn if str(x).strip()][:5]
+
+    # needs_review
+    needs_review = bool(out.get("needs_review", False))
+
+    return {
+        "semantic_type": sem,
+        "description": desc,
+        "confidence": conf,
+        "pii_flag": pii_flag,
+        "synonyms": syn,
+        "needs_review": needs_review,
+    }
